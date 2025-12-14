@@ -2,6 +2,7 @@ import React from "react";
 
 type Props = {};
 // the cool looking yellow color #9fef00
+//:TODO: add franmer motion and let the divs move from out to in
 
 function Showcase({}: Props) {
   return (
