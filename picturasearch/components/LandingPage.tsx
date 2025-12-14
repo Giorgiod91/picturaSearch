@@ -12,7 +12,7 @@ export default function LandingPage({}: Props) {
             Dont take hours to search for the right product, we use Machine
             Learning to anaylse from images
           </p>
-          <button className="bg-[#9fef00]  hover:border-2 hover:border-black hover:bg-[#a4c75e] p-2 w-40 h-[60px] rounded-xl cursor-pointer ">
+          <button className="bg-[#9fef00]  hover:border-2 hover:border-black hover:bg-[#a4c75e] p-2 w-40 h-[60px] rounded cursor-pointer ">
             I am in
           </button>
         </div>

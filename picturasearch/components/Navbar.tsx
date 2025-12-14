@@ -24,7 +24,7 @@ export default function Navbar({}: Props) {
                 Login
               </a>
             </div>
-            <button className="bg-[#9fef00] hover:border-2 hover:border-black hover:bg-[#a4c75e] p-2 w-40 h-[50px] rounded-xl cursor-pointer ">
+            <button className="bg-[#9fef00] hover:border-2 hover:border-black hover:bg-[#a4c75e] p-2 w-40 h-[50px] rounded cursor-pointer ">
               Get Started
             </button>
           </div>
