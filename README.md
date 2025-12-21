@@ -1,20 +1,29 @@
-# Upload an image → App finds matching items on eBay
-# current progress
-<img width="1498" height="1107" alt="image" src="https://github.com/user-attachments/assets/c99f0468-a036-4dcc-996e-4230ddee5fa1" />
+# Image Upload → Find Matching Items on eBay
+
+Users upload an image of a product.  
+The app analyzes the image using an ML model and finds visually similar items on eBay.
+
+## Current Progress
+Frontend, user database, and image storage are implemented.
+The ML image model is currently under development.
+<img width="1735" height="1109" alt="image" src="https://github.com/user-attachments/assets/48f9f66f-ea2d-43af-9bd6-21b387b07402" />
 
 
+## Planned Architecture
 
+- Flask-based Python backend
+- Image classification / visual similarity model
+- eBay API integration (developer account)
+- User authentication & database
+- Image upload & storage
 
-# will use an ML image classifier
+## Machine Learning
 
-# What i need for the project
+- CNN-based image model (transfer learning)
+- Model improves over time with user-uploaded images
+- Focus on visual similarity search, not only classification
 
-- ML backend with the model who can analyse the image and search for matching ones in the ebay database
-- ebay database connection (dev account)
-- image upload has to be possible
-- python backend with flask
-- database for users
+## Status
 
-# Machine Learning
-
-- the model will eventually get better and better the more the users upload images
+🚧 Work in progress  
+This project is actively being developed.
