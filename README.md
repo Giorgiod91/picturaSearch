@@ -1,6 +1,7 @@
 # Upload an image → App finds matching items on eBay
 # current progress
-<img width="1678" height="1179" alt="image" src="https://github.com/user-attachments/assets/1d971fc9-9800-4b7f-bf04-b8ccaaec9484" />
+<img width="1498" height="1107" alt="image" src="https://github.com/user-attachments/assets/c99f0468-a036-4dcc-996e-4230ddee5fa1" />
+
 
 
 
