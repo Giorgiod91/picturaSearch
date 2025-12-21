@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+type Props = {};
+
 export default function Imageupload({}: Props) {
   // state for later function that checks if the user file is an image file
   const [allow, setAllow] = useState(false);
