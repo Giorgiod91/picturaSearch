@@ -1,6 +1,8 @@
 # Upload an image → App finds matching items on eBay
 # current progress
-<img width="1479" height="990" alt="image" src="https://github.com/user-attachments/assets/25e256ee-65bb-405e-8092-6071836414d6" />
+<img width="1498" height="1107" alt="image" src="https://github.com/user-attachments/assets/c99f0468-a036-4dcc-996e-4230ddee5fa1" />
+
+
 
 
 # will use an ML image classifier
