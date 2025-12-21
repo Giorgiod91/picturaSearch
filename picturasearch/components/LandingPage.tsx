@@ -1,22 +1,38 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 type Props = {};
 
 export default function LandingPage({}: Props) {
   // i will allow new vitiors to test the feature one time
   const [allowTest, setAllowTest] = useState(true);
+  const [showPopup, setShowPopup] = useState(false);
 
-  const uploadImage = () => {
-    if (allowTest) {
-      console.log("Image uploaded");
-      setAllowTest(false);
-    }
+  // Show popup after 2.5 seconds
+  useEffect(() => {
+    const timer = setTimeout(() => setShowPopup(true), 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleUpload = async (file: File) => {
+    // for safety so a user can test it only once
+    if (allowTest == false) return;
+    const formData = new FormData();
+    formData.append("file", file);
+
+    const response = await fetch("/api/upload", {
+      method: "POST",
+      body: formData,
+    });
+
+    const result = await response.json();
+    console.log(result);
+    setAllowTest(false);
   };
   return (
     <section className="relative overflow-hidden text-white">
       <div
-        className="absolute inset-0 bg-black/10 pointer-events-none"
+        className="absolute inset-0 bg-black/2 pointer-events-none"
         aria-hidden="true"
       ></div>
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-24 md:py-32">
@@ -142,9 +158,53 @@ export default function LandingPage({}: Props) {
           </div>
 
           <div className="md:col-span-5 flex justify-center md:justify-end">
-            <div className="w-full max-w-[420px]">
+            <div className="w-full max-w-[420px] space-y-4">
+              {/* Floating Notification Popup */}
+              {showPopup && (
+                <div className="animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="bg-white rounded-2xl shadow-xl p-4 flex items-start gap-3">
+                    <div className="flex-shrink-0">
+                      <div className="flex items-center justify-center h-10 w-10 rounded-full bg-gradient-to-br from-[#9fef00] to-emerald-400">
+                        <svg
+                          className="w-5 h-5 text-black"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M9 12l2 2 4-4m7 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                      </div>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-sm font-bold text-gray-900">
+                        Free Upload Available
+                      </h3>
+                      <p className="text-xs text-gray-600 mt-1">
+                        Test picturaSearch with one free upload. Start searching
+                        now!
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => setShowPopup(false)}
+                      className="flex-shrink-0 text-gray-400 hover:text-gray-600"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <div className="w-full max-w-[420px] rounded-3xl bg-linear-to-tr from-white/10 to-white/6 p-6 backdrop-blur-sm border border-white/10 shadow-2xl transform hover:scale-105 transition duration-300">
-                <div className="h-[260px] rounded-xl bg-linear-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white relative overflow-hidden">
+                <div
+                  className="h-[260px] rounded-xl bg-linear-to-br from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white relative overflow-hidden border-2 border-dashed border-white/30 hover:border-white/50 transition"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const file = e.dataTransfer.files[0];
+                    if (file && file.type.startsWith("image/")) {
+                      handleUpload(file);
+                    }
+                  }}
+                >
                   <div className="absolute inset-0 opacity-20 bg-noise"></div>
                   <div className="text-center px-6 relative z-10">
                     <svg
@@ -161,7 +221,7 @@ export default function LandingPage({}: Props) {
                       />
                     </svg>
                     <div className="mt-4 font-bold text-lg">
-                      Upload an image
+                      Upload or drag an image
                     </div>
                     <div className="mt-2 text-sm text-white/80">
                       Any product photo works
@@ -173,12 +233,20 @@ export default function LandingPage({}: Props) {
                   <div className="text-xs text-slate-400 font-medium">
                     JPG, PNG, WEBP
                   </div>
-                  <button
-                    onClick={() => uploadImage()}
-                    className="inline-flex items-center cursor-pointer px-4 py-2 bg-white text-black rounded-md font-semibold hover:bg-slate-50 transition duration-200 shadow-md hover:shadow-lg"
-                  >
+                  <label className="inline-flex items-center cursor-pointer px-4 py-2 bg-white text-black rounded-md font-semibold hover:bg-slate-50 transition duration-200 shadow-md hover:shadow-lg">
                     Upload
-                  </button>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          handleUpload(file);
+                        }
+                      }}
+                    />
+                  </label>
                 </div>
               </div>
             </div>

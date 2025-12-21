@@ -1,4 +1,5 @@
 import LandingPage from "@/components/LandingPage";
+import MlExplain from "@/components/MlExplain";
 import Navbar from "@/components/Navbar";
 import Showcase from "@/components/Showcase";
 import Image from "next/image";
@@ -13,6 +14,7 @@ export default function Home() {
         <LandingPage />
 
         <Showcase />
+        <MlExplain />
       </main>
     </div>
   );

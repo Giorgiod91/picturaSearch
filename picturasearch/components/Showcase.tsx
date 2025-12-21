@@ -8,7 +8,7 @@ function Showcase({}: Props) {
   return (
     <section className="relative max-w-7xl mx-auto px-6 py-12">
       <div
-        className="absolute inset-0 bg-black/40 pointer-events-none"
+        className="absolute inset-0 bg-black/2 pointer-events-none"
         aria-hidden="true"
       ></div>
       <div className="relative z-10">
