@@ -6,7 +6,7 @@ The app analyzes the image using an ML model and finds visually similar items on
 ## Current Progress
 Frontend, user database, and image storage are implemented.
 The ML image model is currently under development.
-- Live Version---> 
+- Live Version--->  https://picturasearch.vercel.app/
 <img width="1735" height="1109" alt="image" src="https://github.com/user-attachments/assets/48f9f66f-ea2d-43af-9bd6-21b387b07402" />
 
 
