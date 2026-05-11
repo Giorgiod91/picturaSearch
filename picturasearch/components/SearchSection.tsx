@@ -37,16 +37,35 @@ export default function SearchSection() {
   const [searched, setSearched] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
     const reader = new FileReader();
     reader.onload = (ev) => setImagePreview(ev.target?.result as string);
     reader.readAsDataURL(file);
-    const name = file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
-    setQuery(name);
+
+    setAnalyzing(true);
+    setQuery("");
+
+    try {
+      const form = new FormData();
+      form.append("image", file);
+      const res = await fetch("/api/analyze-image", { method: "POST", body: form });
+      const data = await res.json();
+      if (data.query) {
+        setQuery(data.query);
+      } else {
+        setQuery(file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
+      }
+    } catch {
+      setQuery(file.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
+    } finally {
+      setAnalyzing(false);
+    }
   };
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -140,14 +159,14 @@ export default function SearchSection() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="z.B. iPhone 15 Pro Max, Nike Air Max 90, LEGO Technic..."
+              placeholder={analyzing ? "KI analysiert Bild..." : "z.B. iPhone 15 Pro Max, Nike Air Max 90, LEGO Technic..."}
               className="flex-1 bg-transparent text-white placeholder-[#4a5568] text-base py-4 px-2 outline-none"
             />
 
             {/* Search Button */}
             <button
               type="submit"
-              disabled={loading || !query.trim()}
+              disabled={loading || analyzing || !query.trim()}
               className="flex-shrink-0 btn-neon px-6 py-4 text-base font-bold tracking-wide disabled:opacity-40 disabled:cursor-not-allowed"
             >
               {loading ? (
@@ -165,8 +184,18 @@ export default function SearchSection() {
           {imagePreview && (
             <div className="mt-3 flex items-center gap-3 text-sm text-[#8892a4]">
               <img src={imagePreview} alt="Vorschau" className="w-10 h-10 rounded-lg object-cover border border-[rgba(159,239,0,0.3)]" />
-              <span>Bild erkannt — Suchbegriff automatisch eingetragen</span>
-              <button type="button" onClick={() => { setImagePreview(null); setQuery(""); }} className="text-[#9fef00] hover:underline ml-auto">
+              {analyzing ? (
+                <span className="flex items-center gap-2 text-[#9fef00]">
+                  <svg className="animate-spin" width="14" height="14" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                  </svg>
+                  KI analysiert Bild...
+                </span>
+              ) : (
+                <span>Produkt erkannt — <strong className="text-white">{query}</strong></span>
+              )}
+              <button type="button" onClick={() => { setImagePreview(null); setQuery(""); setAnalyzing(false); }} className="text-[#9fef00] hover:underline ml-auto">
                 Entfernen
               </button>
             </div>
